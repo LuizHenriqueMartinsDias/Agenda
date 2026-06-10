@@ -1,7 +1,9 @@
-from agenda import Agenda
+from menu import *
 
-agenda = Agenda("../data/agenda.csv")
-agenda.add_contact("Luiz","31999875502","luizliviajujududa@gmail.com")
-agenda.add_contact("walter","312312312312","walter@gmail.com")
-print(agenda.df)
-print(len(agenda.df))
+def main():
+    directory = menu()
+    agenda = Agenda(directory)
+    menu_agenda(agenda)
+
+if __name__ == "__main__":
+    main()

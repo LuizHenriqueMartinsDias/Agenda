@@ -16,3 +16,7 @@ def list_agendas() -> list[str]:
     for file in os.listdir("../data/"):
         agendas.append(file)
     return agendas
+
+def del_agenda(file_path):
+    os.remove(file_path)
+    return None

@@ -1,4 +1,7 @@
+from typing import Generator
+
 import pandas as pd
+
 
 class Agenda:
 
@@ -14,5 +17,13 @@ class Agenda:
             }
             self.df.loc[len(self.df)] = novo_contato
             self.df.to_csv("../data/agenda.csv", index=False)
+            return True
         else:
-            print(f"{name} already is a contact")
+            return False
+
+    def list_contacts(self) -> Generator[list[str]]:
+        i = 0
+        while i<len(self.df):
+            contact = self.df.iloc[i]
+            yield [contact["name"],contact["number"],contact["email"]]
+            i+=1
